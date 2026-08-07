@@ -1,0 +1,10 @@
+{
+  "description": "Transforms raw text into clean, professional slide presentations with easy navigation, enabling users to create pitch decks directly in the browser.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

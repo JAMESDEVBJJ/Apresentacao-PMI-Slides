@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+
+  --color-ink: #14120e;
+  --color-ink-raised: #1c1913;
+  --color-paper: #ece5d8;
+  --color-paper-dim: #a49b8b;
+  --color-rule: #3a342a;
+  --color-ochre: #d8802e;
+  --color-sage: #8fa38a;
+}
+
+html {
+  background-color: var(--color-ink);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ochre);
+  color: var(--color-ink);
+}
+
+/* Scrollbars stay out of the way until the slide body is actually scrolled. */
+.quiet-scroll {
+  scrollbar-width: none;
+}
+.quiet-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.quiet-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 99px;
+}
+.quiet-scroll:hover {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+}
+.quiet-scroll:hover::-webkit-scrollbar-thumb {
+  background: var(--color-rule);
+}
+
+@keyframes slide-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.slide-rise > * {
+  animation: slide-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.slide-rise > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+.slide-rise > *:nth-child(3) {
+  animation-delay: 110ms;
+}
+.slide-rise > *:nth-child(4) {
+  animation-delay: 155ms;
+}
+.slide-rise > *:nth-child(n + 5) {
+  animation-delay: 195ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-rise > * {
+    animation: none;
+  }
+}

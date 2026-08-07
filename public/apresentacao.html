@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Um Mapa de Experiências Humanas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Instrument Sans', system-ui, sans-serif;
+    --font-mono: 'DM Mono', ui-monospace, monospace;
+    --color-ink: #14120e;
+    --color-ink-raised: #1c1913;
+    --color-paper: #ece5d8;
+    --color-paper-dim: #a49b8b;
+    --color-rule: #3a342a;
+    --color-ochre: #d8802e;
+    --color-sage: #8fa38a;
+  }
+</style>
+<style>
+  html { background:#14120e; color-scheme: dark; }
+  body { font-family:'Instrument Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection { background:#d8802e; color:#14120e; }
+  .quiet-scroll { scrollbar-width: none; }
+  .quiet-scroll::-webkit-scrollbar { width:6px; }
+  .quiet-scroll::-webkit-scrollbar-thumb { background:transparent; border-radius:99px; }
+  .quiet-scroll:hover { scrollbar-width: thin; scrollbar-color:#3a342a transparent; }
+  .quiet-scroll:hover::-webkit-scrollbar-thumb { background:#3a342a; }
+  @keyframes slide-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .slide-rise > * { animation: slide-rise 520ms cubic-bezier(.16,1,.3,1) both; }
+  .slide-rise > *:nth-child(2) { animation-delay:60ms; }
+  .slide-rise > *:nth-child(3) { animation-delay:110ms; }
+  .slide-rise > *:nth-child(4) { animation-delay:155ms; }
+  .slide-rise > *:nth-child(n+5) { animation-delay:195ms; }
+  @media (prefers-reduced-motion: reduce) { .slide-rise > * { animation:none; } }
+</style>
+</head>
+<body class="bg-ink text-paper">
+<div class="flex min-h-screen flex-col">
+  <header class="flex items-center justify-between gap-4 border-b border-rule px-6 py-4 md:px-12">
+    <p class="font-display text-[15px] font-semibold tracking-tight">Um Mapa de Experiências Humanas</p>
+    <p id="section" class="font-mono text-[12px] uppercase tracking-[0.16em] text-paper-dim"></p>
+  </header>
+  <div class="h-px w-full bg-rule"><div id="bar" class="h-px bg-ochre transition-[width] duration-500 ease-out"></div></div>
+
+  <main class="quiet-scroll flex-1 overflow-y-auto">
+    <div class="mx-auto grid w-full max-w-7xl gap-8 px-6 py-10 md:px-12 md:py-16 lg:grid-cols-[8rem_1fr] lg:gap-16">
+      <aside class="flex items-start gap-4 lg:sticky lg:top-8 lg:flex-col lg:gap-6">
+        <span id="num" class="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-none tabular-nums text-rule"></span>
+        <span id="mark" class="text-3xl leading-none opacity-80"></span>
+      </aside>
+      <div id="stage">
+<section data-slide="0" class="slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">A IDEIA DO PROJETO — UM MAPA DE EXPERIÊNCIAS HUMANAS</h2>
+<p class="max-w-3xl text-[clamp(1.05rem,1.5vw,1.35rem)] leading-relaxed text-paper">Pensei melhor na ideia e acho que ela pode virar algo bem mais interessante do que simplesmente “um site onde as pessoas dão nota para lugares”.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A ideia central seria:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“Pessoas atribuem significado aos lugares.”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A gente criaria uma plataforma onde o mapa não mostra apenas ruas, restaurantes ou pontos turísticos, mas mostra como as pessoas percebem, vivem e lembram desses lugares.</p>
+</section>
+<section data-slide="1" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">Dois módulos principais</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E acho que isso pode ser dividido em dois módulos principais, que parecem diferentes, mas na verdade combinam muito:</p>
+<div class="grid gap-px overflow-hidden rounded-lg bg-rule md:grid-cols-2"><div class="bg-ink-raised p-6"><p class="font-mono text-[12px] uppercase tracking-[0.14em] text-ochre">🔎 EXPERIÊNCIA URBANA</p><p class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-paper">“Crítica pessoal sobre o local para a sociedade.”</p></div><div class="bg-ink-raised p-6"><p class="font-mono text-[12px] uppercase tracking-[0.14em] text-ochre">📖 HISTÓRIAS</p><p class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-paper">“O que esse lugar significa ou significou para as pessoas?”</p></div></div>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Ou seja: um módulo é mais analítico/social e o outro é mais humano/emocional.</p>
+</section>
+<section data-slide="2" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">1. EXPERIÊNCIAS — O MAPA DA PERCEPÇÃO</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A pessoa abre o site e encontra um mapa.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Ela pode clicar em uma rua, praça, bairro, estabelecimento, ponto turístico etc.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E em vez de simplesmente:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">⭐ 4,2/5</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">a gente teria vários critérios.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Por exemplo:</p>
+<div class="flex flex-wrap gap-2"><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🛡️ Segurança</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">💡 Iluminação</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🧹 Limpeza</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">♿ Acessibilidade</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🚶 Mobilidade</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🔊 Barulho</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🌳 Ambiente</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">❤️ Experiência geral</span></div>
+</section>
+<section data-slide="3" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">Então uma rua poderia ter:</h2>
+<div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-rule pb-4"><span class="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold text-paper">Rua X</span><span class="font-mono text-lg text-ochre">2,7 ⭐</span></div>
+<dl class="max-w-lg"><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Segurança</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐⭐</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Iluminação</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Limpeza</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐⭐⭐⭐</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Acessibilidade</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐⭐</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Barulho</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐⭐⭐</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Experiência geral</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐⭐</dd></div></dl>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">E isso é muito mais interessante porque conseguimos descobrir por que as pessoas gostam ou não daquele lugar.</p>
+</section>
+<section data-slide="4" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">PARTE FODA</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Não precisa ser simplesmente um mapa com vários pins.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A pessoa poderia escolher um critério:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">🛡️ SEGURANÇA</p>
+<p class="max-w-3xl text-[clamp(1.05rem,1.5vw,1.35rem)] leading-relaxed text-paper">E o mapa inteiro muda.</p>
+<div class="grid max-w-md gap-1.5"><div class="flex items-center gap-4 rounded-md bg-ink-raised px-4 py-2" style="width:100%"><span>🟢</span><span class="text-[15px] tracking-widest">⭐⭐⭐⭐⭐</span></div><div class="flex items-center gap-4 rounded-md bg-ink-raised px-4 py-2" style="width:89%"><span>🟢</span><span class="text-[15px] tracking-widest">⭐⭐⭐⭐</span></div><div class="flex items-center gap-4 rounded-md bg-ink-raised px-4 py-2" style="width:78%"><span>🟡</span><span class="text-[15px] tracking-widest">⭐⭐⭐</span></div><div class="flex items-center gap-4 rounded-md bg-ink-raised px-4 py-2" style="width:67%"><span>🟠</span><span class="text-[15px] tracking-widest">⭐⭐</span></div><div class="flex items-center gap-4 rounded-md bg-ink-raised px-4 py-2" style="width:56%"><span>🔴</span><span class="text-[15px] tracking-widest">⭐</span></div></div>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Assim, a pessoa literalmente consegue enxergar a percepção da cidade.</p>
+</section>
+<section data-slide="5" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">Depois troca:</h2>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">💡 ILUMINAÇÃO</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E vê quais regiões são melhor ou pior avaliadas em iluminação.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Depois:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">♿ ACESSIBILIDADE</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E descobre onde existem lugares mais acessíveis.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Depois:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">🧹 LIMPEZA</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E assim por diante.</p>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Visualmente isso pode ficar muito bonito e também dá uma utilidade real para os dados.</p>
+</section>
+<section data-slide="6" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">RANKINGS</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A partir desses dados também poderíamos gerar rankings.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Por exemplo:</p>
+<div class="flex flex-wrap gap-2"><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🏆 Lugares mais seguros</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🏆 Melhores lugares para caminhar</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🏆 Regiões mais limpas</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🏆 Lugares mais acessíveis</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🏆 Lugares mais tranquilos</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🏆 Melhores lugares para sair</span></div>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E poderíamos permitir filtros:</p>
+<ul class="grid gap-2 max-w-3xl"><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“Melhores lugares para caminhar em Florianópolis”</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“Lugares mais seguros perto de mim”</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“Regiões com melhor acessibilidade”</span></li></ul>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Isso começa a transformar o projeto em algo que a pessoa realmente pode usar para descobrir lugares.</p>
+</section>
+<section data-slide="7" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">E O MAIS LEGAL: OS DADOS COMEÇAM A CONTAR HISTÓRIAS</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Se tivermos bastante gente utilizando a plataforma, não teremos apenas avaliações.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Teremos uma enorme base de dados sobre a percepção das pessoas.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Por exemplo:</p>
+<div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-rule pb-4"><span class="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold text-paper">Rua X</span><span class="font-mono text-lg text-ochre">⭐ 2,3</span><span class="font-mono text-[13px] text-paper-dim">184 avaliações</span></div>
+<dl class="max-w-lg"><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Segurança</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">2,4</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Iluminação</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">1,8</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Limpeza</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">3,7</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Acessibilidade</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">2,6</dd></div></dl>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E o sistema poderia falar:</p>
+<ul class="grid gap-2 max-w-3xl"><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>⚠️ Principal problema percebido: iluminação</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>📈 Avaliação de segurança melhorou nos últimos 6 meses.</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>🔥 Uma das regiões mais avaliadas da cidade.</span></li></ul>
+</section>
+<section data-slide="8" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">Então poderíamos ter gráficos, tendências, mapas de calor e estatísticas.</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">No futuro até perguntas como:</p>
+<ul class="grid gap-2 max-w-3xl"><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“Quais regiões são percebidas como mais inseguras?”</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“Quais lugares melhoraram nos últimos 12 meses?”</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“Existe relação entre iluminação e percepção de segurança?”</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“Quais lugares são mais bem avaliados por estudantes?”</span></li></ul>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Aí já deixa de ser simplesmente um “site de reviews”.</p>
+<p class="max-w-3xl text-[clamp(1.05rem,1.5vw,1.35rem)] leading-relaxed text-paper">Começa a virar uma plataforma de dados sobre percepção urbana.</p>
+</section>
+<section data-slide="9" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">2. HISTÓRIAS — A MEMÓRIA DOS LUGARES</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E aqui entra a segunda parte.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">O usuário poderia trocar o modo do mapa:</p>
+<div class="grid gap-px overflow-hidden rounded-lg bg-rule md:grid-cols-2"><div class="bg-ink-raised p-6"><p class="font-mono text-[12px] uppercase tracking-[0.14em] text-ochre">🔎 EXPERIÊNCIAS</p></div><div class="bg-ink-raised p-6"><p class="font-mono text-[12px] uppercase tracking-[0.14em] text-ochre">📖 HISTÓRIAS</p></div></div>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">No modo Histórias, a lógica muda.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A pessoa não entra para dar uma nota.</p>
+<p class="max-w-3xl text-[clamp(1.05rem,1.5vw,1.35rem)] leading-relaxed text-paper">Ela entra para deixar uma memória naquele lugar.</p>
+</section>
+<section data-slide="10" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">Por exemplo:</h2>
+<div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-rule pb-4"><span class="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold text-paper">📍 Praça X</span></div>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“Quando eu tinha 12 anos, vinha aqui jogar bola com meu pai.”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Outra pessoa:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“Foi aqui que conheci meus melhores amigos.”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Outra:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“Esse prédio antigamente era um cinema.”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Outra pode colocar uma fotografia antiga.</p>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Então o mapa começa a armazenar uma espécie de memória coletiva da cidade.</p>
+</section>
+<section data-slide="11" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">E AQUI TEM UMA IDEIA QUE PODE FICAR MUITO LEGAL: TEMPO</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">As histórias poderiam ter uma data ou período.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Então poderíamos ter uma linha do tempo:</p>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[13px]"><span class="flex items-center gap-3"><span class="text-paper">1970</span><span class="text-ochre">→</span></span><span class="flex items-center gap-3"><span class="text-paper">1980</span><span class="text-ochre">→</span></span><span class="flex items-center gap-3"><span class="text-paper">1990</span><span class="text-ochre">→</span></span><span class="flex items-center gap-3"><span class="text-paper">2000</span><span class="text-ochre">→</span></span><span class="flex items-center gap-3"><span class="text-paper">2010</span><span class="text-ochre">→</span></span><span class="flex items-center gap-3"><span class="text-paper">2020</span><span class="text-ochre">→</span></span><span class="flex items-center gap-3"><span class="text-paper">2026</span></span></div>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A pessoa escolhe uma época e vê o que existia ou o que as pessoas lembram daquele lugar.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Por exemplo:</p>
+<div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-rule pb-4"><span class="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold text-paper">📍 Local X</span></div>
+<div class="grid border-l border-rule pl-6"><div class="relative py-3"><span class="absolute -left-[1.65rem] top-[1.35rem] h-1.5 w-1.5 rounded-full bg-ochre"></span><p class="font-mono text-[12px] tracking-[0.14em] text-paper-dim">2026</p><p class="mt-1 font-sans italic text-[17px] text-paper">“Hoje funciona um restaurante.”</p></div><div class="relative py-3"><span class="absolute -left-[1.65rem] top-[1.35rem] h-1.5 w-1.5 rounded-full bg-ochre"></span><p class="font-mono text-[12px] tracking-[0.14em] text-paper-dim">2005</p><p class="mt-1 font-sans italic text-[17px] text-paper">“Eu estudava aqui.”</p></div><div class="relative py-3"><span class="absolute -left-[1.65rem] top-[1.35rem] h-1.5 w-1.5 rounded-full bg-ochre"></span><p class="font-mono text-[12px] tracking-[0.14em] text-paper-dim">1990</p><p class="mt-1 font-sans italic text-[17px] text-paper">“Aqui existia um cinema.”</p></div><div class="relative py-3"><span class="absolute -left-[1.65rem] top-[1.35rem] h-1.5 w-1.5 rounded-full bg-ochre"></span><p class="font-mono text-[12px] tracking-[0.14em] text-paper-dim">1970</p><p class="mt-1 font-sans italic text-[17px] text-paper">“Meu pai trabalhava nesse prédio.”</p></div></div>
+</section>
+<section data-slide="12" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">Isso transforma o mapa em algo quase como uma memória histórica colaborativa da cidade.</h2>
+<p class="max-w-3xl text-[clamp(1.05rem,1.5vw,1.35rem)] leading-relaxed text-paper">E futuramente ainda poderíamos ter fotos, vídeos, áudios, documentos etc.</p>
+</section>
+<section data-slide="13" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">E É AQUI QUE OS DOIS MÓDULOS COMEÇAM A FAZER SENTIDO JUNTOS</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">À primeira vista parece:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“Por que juntar avaliação com histórias?”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Mas acho que existe uma conexão muito forte.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Porque os dois respondem perguntas diferentes sobre o mesmo lugar.</p>
+<div class="grid gap-px overflow-hidden rounded-lg bg-rule md:grid-cols-2"><div class="bg-ink-raised p-6"><p class="font-mono text-[12px] uppercase tracking-[0.14em] text-ochre">🔎 EXPERIÊNCIAS</p><p class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-paper">Como as pessoas sentem esse lugar hoje?
+Dados, avaliações, estatísticas, rankings, tendências.</p></div><div class="bg-ink-raised p-6"><p class="font-mono text-[12px] uppercase tracking-[0.14em] text-ochre">📖 HISTÓRIAS</p><p class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-paper">O que esse lugar significa para as pessoas?
+Memórias, acontecimentos, fotos, relatos e passado.</p></div></div>
+</section>
+<section data-slide="14" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">Então poderíamos pensar que cada lugar possui duas camadas:</h2>
+<div class="grid gap-px overflow-hidden rounded-lg bg-rule md:grid-cols-2"><div class="bg-ink-raised p-6"><p class="font-mono text-[12px] uppercase tracking-[0.14em] text-ochre">PRESENTE</p><p class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-paper">📊 Como as pessoas percebem o lugar.</p></div><div class="bg-ink-raised p-6"><p class="font-mono text-[12px] uppercase tracking-[0.14em] text-ochre">MEMÓRIA</p><p class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-paper">📖 O que as pessoas viveram naquele lugar.</p></div></div>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E isso dá uma identidade muito mais interessante ao produto.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Não é simplesmente:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“Google Maps com comentários.”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A proposta seria mais próxima de:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“Um mapa construído pelas experiências e memórias das pessoas.”</p>
+</section>
+<section data-slide="15" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">MAS TEM UM PROBLEMA MUITO IMPORTANTE: BADERNA</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E isso provavelmente seria um dos maiores desafios do sistema.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Se qualquer pessoa puder colocar qualquer coisa:</p>
+<ul class="grid gap-2 max-w-3xl"><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“KKKKKKKKKK”</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“essa rua é uma merda”</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>“comprem meu curso”</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>spam</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>fake reviews</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>conteúdo ofensivo</span></li></ul>
+<p class="max-w-3xl text-[clamp(1.05rem,1.5vw,1.35rem)] leading-relaxed text-paper">o mapa rapidamente vira lixo.</p>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Só que isso também é interessante para o nosso projeto porque cria problemas reais de engenharia para resolver.</p>
+</section>
+<section data-slide="16" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">REPUTAÇÃO DOS USUÁRIOS</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Cada usuário poderia ter uma reputação.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Por exemplo:</p>
+<div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-rule pb-4"><span class="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold text-paper">Usuário X</span><span class="font-mono text-lg text-ochre">⭐ 4,8 reputação</span></div>
+<dl class="max-w-lg"><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">contribuições</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">127</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">consideradas úteis</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">98%</dd></div></dl>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Quanto mais a pessoa contribui corretamente, mais confiável ela se torna.</p>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">E isso poderia até influenciar o peso das avaliações.</p>
+</section>
+<section data-slide="17" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">AVALIAÇÕES ESTRUTURADAS</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Eu também evitaria que a avaliação fosse simplesmente um comentário aberto.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Seria algo estruturado:</p>
+<dl class="max-w-lg"><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Segurança →</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐⭐</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Iluminação →</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Limpeza →</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐⭐⭐⭐</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Acessibilidade →</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐⭐</dd></div></dl>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E depois, opcionalmente:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“Quer explicar sua avaliação?”</p>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Assim conseguimos dados muito mais úteis e também reduzimos a quantidade de conteúdo inútil.</p>
+</section>
+<section data-slide="18" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">DENÚNCIAS E MODERAÇÃO</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Histórias poderiam ter:</p>
+<div class="flex flex-wrap gap-2"><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">👍 útil</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🚩 denunciar</span></div>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Se uma publicação recebesse várias denúncias, poderia ser enviada para revisão.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E poderíamos ter diferentes níveis:</p>
+<pre class="quiet-scroll overflow-x-auto rounded-lg border border-rule bg-ink-raised p-5 font-mono text-[13px] leading-relaxed text-paper">Publicação
+    ↓
+Denúncias
+    ↓
+Análise
+    ↓
+Normal ─────────→ continua publicada
+    │
+    └────────────→ suspeita → revisão</pre>
+</section>
+<section data-slide="19" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">E FUTURAMENTE IA</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A IA poderia ajudar a detectar:</p>
+<div class="flex flex-wrap gap-2"><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">spam</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">propaganda</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">conteúdo ofensivo</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">textos duplicados</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">conteúdo irrelevante</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">comportamento suspeito</span></div>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A IA não precisaria decidir:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“essa história é verdadeira.”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Ela poderia simplesmente detectar:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">⚠️ “Esse conteúdo parece suspeito.”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">e mandar para moderação.</p>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Isso já abre uma parte bem interessante de IA no projeto.</p>
+</section>
+<section data-slide="20" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">E TEM UM PROBLEMA AINDA MAIS INTERESSANTE: FAKE REVIEWS</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Imagina alguém querendo prejudicar um estabelecimento.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">A pessoa cria 15 contas:</p>
+<dl class="max-w-lg"><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Conta A →</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐1</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Conta B →</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐1</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Conta C →</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐1</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">Conta D →</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">⭐1</dd></div></dl>
+<ul class="grid gap-2 max-w-3xl"><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>Todas criadas recentemente.</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>Todas avaliando o mesmo lugar.</span></li><li class="flex gap-3 text-[15px] leading-relaxed text-paper"><span class="mt-[0.55em] h-px w-4 shrink-0 bg-ochre"></span><span>Todas no mesmo horário.</span></li></ul>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Isso cria um problema de detecção de comportamento anômalo.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">O sistema poderia identificar padrões:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">⚠️ “Esse conjunto de avaliações apresenta comportamento suspeito.”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E reduzir a influência delas ou mandar para análise.</p>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Isso é muito mais interessante tecnicamente do que simplesmente fazer: POST /reviews</p>
+</section>
+<section data-slide="21" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">E COM O TEMPO O PROJETO PODE EVOLUIR</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Não precisamos tentar fazer tudo de uma vez.</p>
+<div class="grid gap-px overflow-hidden rounded-lg bg-rule sm:grid-cols-2 xl:grid-cols-5"><div class="flex flex-col gap-3 bg-ink-raised p-5"><p class="font-mono text-[12px] tracking-[0.14em] text-ochre">V1 — MVP</p><ul class="grid gap-1.5"><li class="text-[14px] leading-snug text-paper">Mapa</li><li class="text-[14px] leading-snug text-paper">Usuários</li><li class="text-[14px] leading-snug text-paper">Locais</li><li class="text-[14px] leading-snug text-paper">Avaliações</li></ul></div><div class="flex flex-col gap-3 bg-ink-raised p-5"><p class="font-mono text-[12px] tracking-[0.14em] text-ochre">V2</p><ul class="grid gap-1.5"><li class="text-[14px] leading-snug text-paper">Filtros</li><li class="text-[14px] leading-snug text-paper">Rankings</li><li class="text-[14px] leading-snug text-paper">Estatísticas</li><li class="text-[14px] leading-snug text-paper">Reputação</li></ul></div><div class="flex flex-col gap-3 bg-ink-raised p-5"><p class="font-mono text-[12px] tracking-[0.14em] text-ochre">V3</p><ul class="grid gap-1.5"><li class="text-[14px] leading-snug text-paper">📖 Histórias</li><li class="text-[14px] leading-snug text-paper">📸 Fotos</li><li class="text-[14px] leading-snug text-paper">⏳ Linha do tempo</li></ul></div><div class="flex flex-col gap-3 bg-ink-raised p-5"><p class="font-mono text-[12px] tracking-[0.14em] text-ochre">V4</p><ul class="grid gap-1.5"><li class="text-[14px] leading-snug text-paper">🤖 IA</li><li class="text-[14px] leading-snug text-paper">Moderação</li><li class="text-[14px] leading-snug text-paper">Detecção de spam</li><li class="text-[14px] leading-snug text-paper">Detecção de comportamento suspeito</li></ul></div><div class="flex flex-col gap-3 bg-ink-raised p-5"><p class="font-mono text-[12px] tracking-[0.14em] text-ochre">V5</p><ul class="grid gap-1.5"><li class="text-[14px] leading-snug text-paper">📊 Analytics avançado</li><li class="text-[14px] leading-snug text-paper">Tendências</li><li class="text-[14px] leading-snug text-paper">Mapas de calor</li><li class="text-[14px] leading-snug text-paper">Recomendações</li><li class="text-[14px] leading-snug text-paper">Correlação entre dados</li></ul></div></div>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Como temos aproximadamente 1 ano e meio, isso é bom porque o projeto pode realmente evoluir ao longo do tempo.</p>
+</section>
+<section data-slide="22" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">E EU ACHO QUE A UX PODE SER UMA DAS PARTES MAIS LEGAIS</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Imaginem entrar no site e a tela ser basicamente um mapa bonito e confortável.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">No topo:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">🔎 Experiências | 📖 Histórias</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Se estiver em Experiências:</p>
+<div class="flex flex-wrap gap-2"><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🛡️ Segurança</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">💡 Iluminação</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🧹 Limpeza</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">♿ Acessibilidade</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">🚶 Mobilidade</span></div>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Clica em Segurança:</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">o mapa inteiro muda para representar as avaliações daquele quesito.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Você vê regiões verdes, amarelas e vermelhas.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Clica em uma região:</p>
+<div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-rule pb-4"><span class="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold text-paper">📍 Local X</span><span class="font-mono text-lg text-ochre">⭐ 2,8</span><span class="font-mono text-[13px] text-paper-dim">184 avaliações</span></div>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">e abre os detalhes.</p>
+</section>
+<section data-slide="23" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">Depois muda para 📖 Histórias.</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">O mapa muda completamente de propósito.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Agora os pontos representam memórias.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Clica em um:</p>
+<dl class="max-w-lg"><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">📖 histórias</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">47</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">📸 fotos</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">12</dd></div><div class="flex items-baseline gap-4 border-b border-rule/60 py-2.5"><dt class="font-mono text-[13px] tracking-tight text-paper-dim">⏳ período</dt><span class="h-px flex-1 bg-rule/60"></span><dd class="text-[15px] text-paper">1985–2026</dd></div></dl>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E você começa a navegar pela história daquele lugar.</p>
+<p class="max-w-3xl text-[clamp(1.05rem,1.5vw,1.35rem)] leading-relaxed text-paper">A mesma cidade, mas duas maneiras completamente diferentes de explorá-la.</p>
+</section>
+<section data-slide="24" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">E O QUE EU MAIS GOSTO NESSA IDEIA</h2>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Ela começa simples:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“Vamos deixar as pessoas avaliarem lugares.”</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Mas pode evoluir para algo muito maior:</p>
+<div class="grid max-w-2xl"><div><p class="font-display text-[clamp(1rem,1.9vw,1.5rem)] text-paper" style="opacity:0.55">Usuários</p><span class="my-1 block text-ochre">↓</span></div><div><p class="font-display text-[clamp(1rem,1.9vw,1.5rem)] text-paper" style="opacity:0.63">Experiências</p><span class="my-1 block text-ochre">↓</span></div><div><p class="font-display text-[clamp(1rem,1.9vw,1.5rem)] text-paper" style="opacity:0.70">Memórias</p><span class="my-1 block text-ochre">↓</span></div><div><p class="font-display text-[clamp(1rem,1.9vw,1.5rem)] text-paper" style="opacity:0.78">Dados</p><span class="my-1 block text-ochre">↓</span></div><div><p class="font-display text-[clamp(1rem,1.9vw,1.5rem)] text-paper" style="opacity:0.85">Estatísticas</p><span class="my-1 block text-ochre">↓</span></div><div><p class="font-display text-[clamp(1rem,1.9vw,1.5rem)] text-paper" style="opacity:0.93">Inteligência</p><span class="my-1 block text-ochre">↓</span></div><div><p class="font-display text-[clamp(1rem,1.9vw,1.5rem)] text-paper" style="opacity:1.00">Uma representação da percepção humana da cidade</p></div></div>
+</section>
+<section data-slide="25" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">E isso dá espaço para a gente trabalhar praticamente tudo que seria interessante em um projeto de ADS:</h2>
+<div class="flex flex-wrap gap-2"><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">Frontend</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">backend</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">banco de dados</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">geolocalização</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">mapas</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">autenticação</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">algoritmos</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">análise de dados</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">IA</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">moderação</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">segurança</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">UX</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">arquitetura</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">notificações</span><span class="rounded-full border border-rule bg-ink-raised px-4 py-2 font-mono text-[12.5px] tracking-tight text-paper transition-colors hover:border-ochre hover:text-ochre">gamificação etc.</span></div>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">E principalmente: tem uma razão para existir.</p>
+<p class="max-w-3xl text-[15px] md:text-base leading-relaxed text-paper-dim">Não seria só:</p>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“fizemos um CRUD porque precisávamos entregar alguma coisa.”</p>
+</section>
+<section data-slide="26" class="hidden slide-rise grid content-start gap-6 pb-4">
+<h2 class="font-display text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-paper text-balance">A gente estaria tentando responder uma pergunta interessante:</h2>
+<p class="border-l-2 border-ochre pl-5 py-1 font-sans italic text-[clamp(1.1rem,2vw,1.6rem)] leading-snug text-paper">“E se pudéssemos explorar uma cidade não apenas pelo que existe nela, mas pelo que as pessoas sentem, vivem e lembram sobre ela?”</p>
+<p class="max-w-3xl text-[clamp(1.05rem,1.5vw,1.35rem)] leading-relaxed text-paper">Essa seria a essência do projeto.</p>
+<p class="max-w-3xl border-t border-rule pt-4 font-mono text-[13px] leading-relaxed text-sage">Obviamente, antes de decidir definitivamente, precisamos pesquisar se já existe alguma plataforma muito parecida e descobrir onde estaria nosso diferencial. Mas como conceito inicial, acho que vale MUITO a pena explorar.</p>
+</section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-rule px-6 py-4 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <button id="prev" class="rounded-full border border-rule px-5 py-2 font-mono text-[12px] uppercase tracking-[0.1em] transition-colors hover:border-ochre hover:text-ochre focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre disabled:cursor-not-allowed disabled:opacity-30">← Anterior</button>
+        <button id="next" class="rounded-full border border-ochre bg-ochre px-5 py-2 font-mono text-[12px] uppercase tracking-[0.1em] text-ink transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30">Próximo →</button>
+      </div>
+      <div id="dots" class="order-3 flex flex-wrap items-center gap-1.5 md:order-2"><button data-dot="0" aria-label="Ir para o slide 1: Abertura" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-7 bg-ochre"></button><button data-dot="1" aria-label="Ir para o slide 2: Os dois módulos" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="2" aria-label="Ir para o slide 3: Experiências" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="3" aria-label="Ir para o slide 4: Experiências" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="4" aria-label="Ir para o slide 5: Experiências" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="5" aria-label="Ir para o slide 6: Experiências" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="6" aria-label="Ir para o slide 7: Rankings" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="7" aria-label="Ir para o slide 8: Dados" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="8" aria-label="Ir para o slide 9: Dados" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="9" aria-label="Ir para o slide 10: Histórias" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="10" aria-label="Ir para o slide 11: Histórias" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="11" aria-label="Ir para o slide 12: Histórias" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="12" aria-label="Ir para o slide 13: Histórias" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="13" aria-label="Ir para o slide 14: Convergência" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="14" aria-label="Ir para o slide 15: Convergência" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="15" aria-label="Ir para o slide 16: Desafios" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="16" aria-label="Ir para o slide 17: Desafios" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="17" aria-label="Ir para o slide 18: Desafios" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="18" aria-label="Ir para o slide 19: Moderação" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="19" aria-label="Ir para o slide 20: Moderação" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="20" aria-label="Ir para o slide 21: Moderação" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="21" aria-label="Ir para o slide 22: Roadmap" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="22" aria-label="Ir para o slide 23: UX" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="23" aria-label="Ir para o slide 24: UX" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="24" aria-label="Ir para o slide 25: Fechamento" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="25" aria-label="Ir para o slide 26: Fechamento" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button><button data-dot="26" aria-label="Ir para o slide 27: Fechamento" class="dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre w-1.5 bg-rule hover:bg-paper-dim"></button></div>
+      <p id="counter" class="order-2 font-mono text-[12px] tabular-nums text-paper-dim md:order-3"></p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const meta = [{"mark":"🗺️","section":"Abertura"},{"mark":"◐","section":"Os dois módulos"},{"mark":"🔎","section":"Experiências"},{"mark":"⭐","section":"Experiências"},{"mark":"🗺️","section":"Experiências"},{"mark":"↻","section":"Experiências"},{"mark":"🏆","section":"Rankings"},{"mark":"📊","section":"Dados"},{"mark":"❓","section":"Dados"},{"mark":"📖","section":"Histórias"},{"mark":"📍","section":"Histórias"},{"mark":"⏳","section":"Histórias"},{"mark":"⏳","section":"Histórias"},{"mark":"📖","section":"Convergência"},{"mark":"◫","section":"Convergência"},{"mark":"🚨","section":"Desafios"},{"mark":"🛡️","section":"Desafios"},{"mark":"⭐","section":"Desafios"},{"mark":"🚩","section":"Moderação"},{"mark":"🤖","section":"Moderação"},{"mark":"🕵️","section":"Moderação"},{"mark":"📈","section":"Roadmap"},{"mark":"🎨","section":"UX"},{"mark":"🎨","section":"UX"},{"mark":"💡","section":"Fechamento"},{"mark":"✦","section":"Fechamento"},{"mark":"✦","section":"Fechamento"}];
+  const total = 27;
+  const stage = document.getElementById('stage');
+  const slidesEls = [...stage.querySelectorAll('[data-slide]')];
+  const dots = [...document.querySelectorAll('[data-dot]')];
+  let i = 0;
+
+  function render() {
+    slidesEls.forEach((el, k) => {
+      el.classList.toggle('hidden', k !== i);
+      if (k === i) { el.classList.remove('slide-rise'); void el.offsetWidth; el.classList.add('slide-rise'); }
+    });
+    dots.forEach((d, k) => {
+      d.className = 'dot h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre ' + (k === i ? 'w-7 bg-ochre' : 'w-1.5 bg-rule hover:bg-paper-dim');
+    });
+    document.getElementById('num').textContent = String(i + 1).padStart(2, '0');
+    document.getElementById('mark').textContent = meta[i].mark;
+    document.getElementById('section').textContent = meta[i].section;
+    document.getElementById('counter').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    document.getElementById('bar').style.width = ((i + 1) / total) * 100 + '%';
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === total - 1;
+    document.querySelector('main').scrollTo({ top: 0 });
+  }
+  const go = (n) => { i = Math.max(0, Math.min(total - 1, n)); render(); };
+  document.getElementById('prev').onclick = () => go(i - 1);
+  document.getElementById('next').onclick = () => go(i + 1);
+  dots.forEach((d, k) => (d.onclick = () => go(k)));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') go(i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(i - 1);
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(total - 1);
+  });
+  render();
+</script>
+</body>
+</html>
